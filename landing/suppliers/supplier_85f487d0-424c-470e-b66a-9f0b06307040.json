@@ -1,0 +1,18 @@
+{
+  "supplier_id": "85f487d0-424c-470e-b66a-9f0b06307040",
+  "company_name": "North Partners",
+  "industry": "Construction Materials",
+  "region": "Ireland",
+  "city": "Cork",
+  "certifications": [
+    "ISO 45001"
+  ],
+  "on_time_delivery_pct": 89.9,
+  "quality_acceptance_pct": 94.8,
+  "annual_revenue_usd": "38M",
+  "employee_count": 850,
+  "created_at": "2026-04-08T22:56:10.330481+00:00",
+  "last_updated_at": "2026-07-11T22:56:10.330497+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}

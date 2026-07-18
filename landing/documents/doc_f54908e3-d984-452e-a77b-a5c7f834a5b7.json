@@ -1,0 +1,10 @@
+{
+  "document_id": "f54908e3-d984-452e-a77b-a5c7f834a5b7",
+  "supplier_id": "3f4764d1-32ab-4a6c-aa4b-daefdcb6a568",
+  "company_name": "Summit Distribution",
+  "doc_type": "capability_statement",
+  "content": "Capability Statement -- Summit Distribution\n\nSummit Distribution is a HVAC Systems supplier headquartered in Cork, Ireland, with 14 years of operating history. The company specializes in electrical and control systems and typically serves clients in logistics and warehousing. Production capacity is rated at 5,000 units per month. Summit Distribution has a current on-time delivery rate of 88.6% and a quality acceptance rate of 95.2% based on the last four fiscal quarters. Standard lead time for new orders is 23 business days.",
+  "created_at": "2026-07-11T22:56:10.341662+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}

@@ -1,0 +1,19 @@
+{
+  "supplier_id": "42e89939-458d-463d-92bc-d54959b07b92",
+  "company_name": "Summit Logistics",
+  "industry": "HVAC Systems",
+  "region": "Spain",
+  "city": "Valencia",
+  "certifications": [
+    "CE Marking",
+    "Fair Trade Certified"
+  ],
+  "on_time_delivery_pct": 89.9,
+  "quality_acceptance_pct": 90.5,
+  "annual_revenue_usd": "4.5M",
+  "employee_count": 40,
+  "created_at": "2025-09-01T22:56:10.330570+00:00",
+  "last_updated_at": "2026-07-11T22:56:10.330577+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}

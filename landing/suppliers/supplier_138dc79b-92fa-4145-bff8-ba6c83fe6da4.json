@@ -1,0 +1,18 @@
+{
+  "supplier_id": "138dc79b-92fa-4145-bff8-ba6c83fe6da4",
+  "company_name": "Crest Components Ltd",
+  "industry": "Packaging",
+  "region": "Germany",
+  "city": "Hamburg",
+  "certifications": [
+    "FSC Certified"
+  ],
+  "on_time_delivery_pct": 84.3,
+  "quality_acceptance_pct": 92.3,
+  "annual_revenue_usd": "76M",
+  "employee_count": 300,
+  "created_at": "2026-02-04T22:56:10.330147+00:00",
+  "last_updated_at": "2026-07-11T22:56:10.330459+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}

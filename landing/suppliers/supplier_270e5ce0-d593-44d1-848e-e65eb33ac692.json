@@ -1,0 +1,21 @@
+{
+  "supplier_id": "270e5ce0-d593-44d1-848e-e65eb33ac692",
+  "company_name": "North Manufacturing",
+  "industry": "PPE & Safety Equipment",
+  "region": "Netherlands",
+  "city": "Rotterdam",
+  "certifications": [
+    "SA8000",
+    "Fair Trade Certified",
+    "FSC Certified",
+    "CE Marking"
+  ],
+  "on_time_delivery_pct": 83.7,
+  "quality_acceptance_pct": 92.0,
+  "annual_revenue_usd": "150M",
+  "employee_count": 15,
+  "created_at": "2026-03-19T22:56:10.330542+00:00",
+  "last_updated_at": "2026-07-11T22:56:10.330550+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}

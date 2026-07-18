@@ -1,0 +1,21 @@
+{
+  "supplier_id": "a457b69a-4bc1-41d8-99ea-8354cdbf9326",
+  "company_name": "Anvil Partners",
+  "industry": "PPE & Safety Equipment",
+  "region": "Poland",
+  "city": "Krakow",
+  "certifications": [
+    "ISO 9001",
+    "CE Marking",
+    "RoHS Compliant",
+    "ISO 14001"
+  ],
+  "on_time_delivery_pct": 85.2,
+  "quality_acceptance_pct": 97.7,
+  "annual_revenue_usd": "310M",
+  "employee_count": 40,
+  "created_at": "2026-02-28T14:16:02.456127+00:00",
+  "last_updated_at": "2026-07-14T14:16:02.456156+00:00",
+  "batch_id": "3",
+  "_source": "synthetic_generator_v1"
+}

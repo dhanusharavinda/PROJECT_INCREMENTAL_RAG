@@ -1,0 +1,10 @@
+{
+  "document_id": "298ee06a-d96a-49ef-8ba6-a2d8da5f22b7",
+  "supplier_id": "270e5ce0-d593-44d1-848e-e65eb33ac692",
+  "company_name": "North Manufacturing",
+  "doc_type": "financial_summary",
+  "content": "Financial Overview -- North Manufacturing\n\nNorth Manufacturing reported estimated annual revenue of 150M in the last fiscal year, with a workforce of approximately 15 employees. The company's credit rating from an independent agency is BB. North Manufacturing has been financially stable with no reported insolvency filings or payment defaults in the past five years. Standard payment terms offered to clients are net 90 days.",
+  "created_at": "2026-07-11T22:57:18.156476+00:00",
+  "batch_id": "2",
+  "_source": "synthetic_generator_v1"
+}

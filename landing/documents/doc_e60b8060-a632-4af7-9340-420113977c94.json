@@ -1,0 +1,10 @@
+{
+  "document_id": "e60b8060-a632-4af7-9340-420113977c94",
+  "supplier_id": "d4e0f69c-119e-47df-93cd-489042118026",
+  "company_name": "North Supply Co",
+  "doc_type": "capability_statement",
+  "content": "Capability Statement -- North Supply Co\n\nNorth Supply Co is a Facilities Management supplier headquartered in Manchester, UK, with 36 years of operating history. The company specializes in third-party logistics and distribution and typically serves clients in logistics and warehousing. Production capacity is rated at 20,000 units per month. North Supply Co has a current on-time delivery rate of 91.3% and a quality acceptance rate of 90.9% based on the last four fiscal quarters. Standard lead time for new orders is 12 business days.",
+  "created_at": "2026-07-11T22:57:18.157011+00:00",
+  "batch_id": "2",
+  "_source": "synthetic_generator_v1"
+}

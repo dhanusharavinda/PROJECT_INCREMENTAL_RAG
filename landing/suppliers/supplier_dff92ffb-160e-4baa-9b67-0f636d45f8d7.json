@@ -1,0 +1,19 @@
+{
+  "supplier_id": "dff92ffb-160e-4baa-9b67-0f636d45f8d7",
+  "company_name": "Harbor Partners",
+  "industry": "Electrical Components",
+  "region": "Netherlands",
+  "city": "Eindhoven",
+  "certifications": [
+    "CE Marking",
+    "ISO 14001"
+  ],
+  "on_time_delivery_pct": 89.9,
+  "quality_acceptance_pct": 98.7,
+  "annual_revenue_usd": "150M",
+  "employee_count": 850,
+  "created_at": "2024-02-20T22:56:10.330524+00:00",
+  "last_updated_at": "2026-07-11T22:56:10.330532+00:00",
+  "batch_id": "1",
+  "_source": "synthetic_generator_v1"
+}
