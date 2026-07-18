@@ -34,19 +34,42 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 streamlit run app.py
 ```
 
-## Deploy (Streamlit Community Cloud — free, public URL)
+## Deploy (Streamlit Community Cloud, free public URL)
 
-1. Push this repo to GitHub (public).
-2. Go to share.streamlit.io, connect the repo, point it at `app.py`.
-3. In the app's **Settings → Secrets**, paste:
-   ```
+This folder is self-contained, so deploy **this `files/` folder as the repository**.
+`app.py`, `requirements.txt`, `.streamlit/config.toml`, and the `data/` and `assets/`
+snapshots all sit at its root, which is exactly what Community Cloud expects.
+
+1. Push this folder to a **public GitHub repo** (see "Push to GitHub" below).
+2. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub, and click **Create app**.
+3. Point it at your repo, branch `main`, main file path `app.py`.
+4. Under **Advanced settings**, set Python version to **3.11** or **3.12** (safest for the torch wheel).
+5. Open **Advanced settings -> Secrets** and paste:
+   ```toml
    OPENAI_API_KEY = "sk-..."
    POWERBI_EMBED_URL = ""   # optional
    ```
-4. Deploy. You get a public `*.streamlit.app` URL to share with recruiters.
+6. Click **Deploy**. You get a public `*.streamlit.app` URL to share.
 
-The `data/*.parquet` snapshot is committed to the repo, so the deployed app is fully
-self-contained — no Fabric connection needed at runtime.
+Notes:
+- `secrets.toml` is gitignored and never pushed. You set the key in the Secrets UI instead.
+- The MiniLM embedding model is not committed. On first run the app downloads
+  `all-MiniLM-L6-v2` from the Hugging Face Hub (a one-time ~90 MB download, then cached).
+- The `data/*.parquet` snapshot is committed, so the app needs no Fabric connection at runtime.
+
+### Push to GitHub
+
+From inside this `files/` folder:
+
+```bash
+git init
+git add .
+git status                     # confirm .streamlit/secrets.toml is NOT listed
+git commit -m "Incremental RAG showcase app"
+git branch -M main
+git remote add origin https://github.com/<you>/<repo>.git
+git push -u origin main
+```
 
 ## Power BI
 

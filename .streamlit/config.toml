@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Streamlit app config (repo root)
+#
+# Streamlit Community Cloud runs `streamlit run files/app.py` from the REPO
+# ROOT, so it reads config from THIS file (root .streamlit/config.toml), not
+# from files/.streamlit/config.toml. Keep the two in sync.
+#
+# [theme]  -> forces a LIGHT (cream/ink) theme so Streamlit's own native text
+#             (captions, alerts, typed input) never renders white-on-cream by
+#             inheriting the OS dark mode. Colors match the app's palette.
+#
+# [server] fileWatcherType = "none"
+#           -> stops Streamlit crawling every imported module for hot-reload.
+#              That crawl is what triggers the harmless-but-noisy
+#              "ModuleNotFoundError: No module named 'torchvision'" traceback
+#              (it lazily touches transformers' zoedepth image processor).
+#              The RAG model is text-only and never needs torchvision.
+# ---------------------------------------------------------------------------
+
+[theme]
+base = "light"
+primaryColor = "#B5502E"
+backgroundColor = "#F4F0E6"
+secondaryBackgroundColor = "#FBF8F0"
+textColor = "#232019"
+font = "sans serif"
+
+[server]
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
