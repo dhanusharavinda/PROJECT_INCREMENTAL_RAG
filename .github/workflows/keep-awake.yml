@@ -7,6 +7,7 @@
 #   Repo Settings > Secrets and variables > Actions > Variables > New variable
 #   Name:  STREAMLIT_APP_URL
 #   Value: https://<your-app>.streamlit.app
+#          (the public app URL, NOT the share.streamlit.io dashboard URL)
 #
 # Note: this PREVENTS sleep. It does not necessarily wake an app that is
 # already asleep, since that needs the button click on the sleep page. Wake it
@@ -25,19 +26,53 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Ping the app
+        # Plain `bash {0}` (no -e) so a curl hiccup reports a diagnostic
+        # instead of aborting the step with a bare exit code.
+        shell: bash {0}
         env:
           APP_URL: ${{ vars.STREAMLIT_APP_URL }}
         run: |
-          set -euo pipefail
           if [ -z "${APP_URL:-}" ]; then
             echo "::error::STREAMLIT_APP_URL is not set. Add it under" \
                  "Settings > Secrets and variables > Actions > Variables."
             exit 1
           fi
-          echo "Pinging $APP_URL"
-          code=$(curl -sSL -o /dev/null -w '%{http_code}' \
-                   --max-time 60 --retry 3 --retry-delay 10 "$APP_URL")
-          echo "HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::warning::Unexpected status $code (app may be asleep or redeploying)"
+
+          base="${APP_URL%/}"          # trim any trailing slash
+          echo "Target: $base"
+
+          # Prints "<http_code> <curl_exit>". Capped redirects so an auth or
+          # sleep-page redirect loop returns quickly instead of spinning.
+          ping_once () {
+            local url="$1" code rc
+            code=$(curl -sS -o /dev/null -w '%{http_code}' \
+                     --location --max-redirs 3 \
+                     --connect-timeout 15 --max-time 45 \
+                     -A "keep-awake-bot (github actions)" \
+                     "$url" 2>/dev/null)
+            rc=$?
+            echo "${code:-000} ${rc}"
+          }
+
+          ok=0
+
+          read -r code rc < <(ping_once "$base")
+          echo "GET $base  ->  HTTP $code (curl exit $rc)"
+          [ "$rc" = "0" ] && [ "$code" != "000" ] && ok=1
+
+          read -r hcode hrc < <(ping_once "$base/_stcore/health")
+          echo "GET $base/_stcore/health  ->  HTTP $hcode (curl exit $hrc)"
+          [ "$hrc" = "0" ] && [ "$hcode" != "000" ] && ok=1
+
+          if [ "$ok" = "1" ]; then
+            echo "Traffic registered. The app has been pinged."
+            exit 0
           fi
+
+          # Don't hard-fail the daily run: a warning avoids a failure email
+          # every morning if the app is temporarily down or redeploying.
+          echo "::warning::No clean response from $base (see codes above)."
+          echo "curl exit 47 = redirect loop, which usually means the app is"
+          echo "asleep, set to private, or the URL is the dashboard URL."
+          echo "Wake it once from its sleep page and confirm it loads publicly."
+          exit 0
