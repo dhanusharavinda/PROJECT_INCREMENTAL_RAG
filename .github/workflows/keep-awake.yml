@@ -1,0 +1,43 @@
+# Keeps the Streamlit Community Cloud app from going to sleep.
+#
+# Community Cloud sleeps an app after roughly a week with no traffic, so a
+# single daily request is plenty of margin and stays well within fair use.
+#
+# Setup (one time):
+#   Repo Settings > Secrets and variables > Actions > Variables > New variable
+#   Name:  STREAMLIT_APP_URL
+#   Value: https://<your-app>.streamlit.app
+#
+# Note: this PREVENTS sleep. It does not necessarily wake an app that is
+# already asleep, since that needs the button click on the sleep page. Wake it
+# manually once, then this keeps it up.
+
+name: Keep Streamlit app awake
+
+on:
+  schedule:
+    - cron: "0 7 * * *"   # 07:00 UTC daily (GitHub may delay this at peak times)
+  workflow_dispatch: {}    # lets you trigger it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the app
+        env:
+          APP_URL: ${{ vars.STREAMLIT_APP_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_URL:-}" ]; then
+            echo "::error::STREAMLIT_APP_URL is not set. Add it under" \
+                 "Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+          echo "Pinging $APP_URL"
+          code=$(curl -sSL -o /dev/null -w '%{http_code}' \
+                   --max-time 60 --retry 3 --retry-delay 10 "$APP_URL")
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::warning::Unexpected status $code (app may be asleep or redeploying)"
+          fi
